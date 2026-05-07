@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" />
+</head>
+
+<body class="bg-black text-white">
+
+    <div id="app">
+        <!-- NAVBAR -->
+        <header class="sticky top-0 z-50 px-4 pt-4">
+            <nav class="max-w-7xl mx-auto
+                        bg-white/10 backdrop-blur-xl
+                        border border-white/10
+                        rounded-2xl
+                        shadow-[0_8px_32px_rgba(0,0,0,0.35)]">
+                <div class="flex items-center justify-between px-6 lg:px-10 py-4">
+                    <!-- LOGO -->
+                    <a href="#" class="text-2xl lg:text-3xl font-black
+                        bg-gradient-to-r from-amber-300 to-orange-500
+                        bg-clip-text text-transparent">
+                        JustBern
+                    </a>
+                    <!-- DESKTOP LINKS -->
+                    <ul class="hidden md:flex items-center gap-8">
+                        <li v-for="link in navLinks">
+                            <a :href="link.href" class="relative text-gray-200 hover:text-amber-400
+                        transition duration-300
+                        after:absolute after:left-0 after:-bottom-1
+                        after:h-[2px] after:w-0
+                        after:bg-amber-400
+                        hover:after:w-full
+                        after:transition-all">
+                                {{ link.name }}
+                            </a>
+                        </li>
+                    </ul>
+                    <!-- RIGHT SIDE -->
+                    <div class="flex items-center gap-4">
+                        <!-- HIRE BUTTON -->
+                        <a href="#contact" class="hidden md:flex items-center gap-2
+                            px-5 py-2.5 rounded-xl
+                            bg-gradient-to-r from-amber-600 to-orange-500
+                            hover:scale-105 transition duration-300
+                            font-semibold">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            Hire Me
+                        </a>
+                        <!-- MOBILE BUTTON -->
+                        <button @click="menuOpen = !menuOpen" class="md:hidden w-11 h-11
+                            rounded-xl bg-white/10
+                            border border-white/10
+                            flex items-center justify-center">
+                            <i :class="menuOpen
+                                ? 'fa-solid fa-xmark'
+                                : 'fa-solid fa-bars'">
+                            </i>
+                        </button>
+                    </div>
+                </div>
+                <!-- MOBILE MENU -->
+                <transition enter-active-class="transition duration-300" enter-from-class="opacity-0 -translate-y-5"
+                    enter-to-class="opacity-100 translate-y-0" leave-active-class="transition duration-200"
+                    leave-from-class="opacity-100 translate-y-0" leave-to-class="opacity-0 -translate-y-5">
+                    <div v-show="menuOpen" class="md:hidden border-t border-white/10">
+                        <ul class="px-6 py-6 space-y-5">
+                            <li v-for="link in navLinks">
+                                <a :href="link.href" class="block text-gray-200 hover:text-amber-400 transition">
+
+                                    {{ link.name }}
+
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </transition>
+            </nav>
+        </header>
+
+        <!-- HERO SECTION -->
+        <section id="home" class="w-full min-h-screen bg-black text-white flex items-center justify-center px-6 pt-28 relative overflow-hidden">
+
+            <!-- BACKGROUND GLOW -->
+            <div class="absolute inset-0 overflow-hidden">
+
+                <div class="absolute top-[-150px] left-[-100px]
+            w-[400px] h-[400px]
+            bg-amber-600/20 blur-[120px] rounded-full">
+
+                </div>
+
+                <div class="absolute bottom-[-150px] right-[-100px]
+            w-[400px] h-[400px]
+            bg-orange-500/10 blur-[120px] rounded-full">
+
+                </div>
+
+            </div>
+
+            <!-- CONTENT -->
+            <div class="relative z-10
+        flex flex-col items-center text-center">
+
+                <!-- IMAGE -->
+                <div class="mb-8">
+
+                    <img :src="hero.image" :alt="hero.name" class="w-48 h-48 sm:w-56 sm:h-56 lg:w-64 lg:h-64
+                rounded-full object-cover
+                border-4 border-[#d6a66c]
+                shadow-[0_0_40px_rgba(214,166,108,0.35)]
+                hover:scale-105
+                hover:shadow-[0_0_60px_rgba(214,166,108,0.55)]
+                transition duration-500">
+
+                </div>
+
+                <!-- TEXT -->
+                <div>
+
+                    <p class="text-xl font-mono text-gray-300">
+                        {{ hero.greeting }}
+                    </p>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-7xl
+                font-mono font-black mt-3
+                text-[#d6a66c]
+                tracking-wide">
+
+                        {{ hero.name }}
+
+                    </h1>
+
+                    <h2 class="mt-4 text-xl sm:text-2xl lg:text-3xl
+                font-mono font-semibold
+                text-gray-300">
+
+                        {{ hero.role }}
+
+                    </h2>
+
+                    <p class="mt-6 text-base sm:text-lg
+                font-mono text-gray-400
+                max-w-2xl mx-auto leading-relaxed">
+
+                        {{ hero.description }}
+
+                    </p>
+
+                    <!-- BUTTONS -->
+                    <div class="mt-5 flex flex-col sm:flex-row justify-center gap-5">
+
+                        <!-- DOWNLOAD CV -->
+                        <a :href="cvFile" download class="px-8 py-3
+                            border-2 border-[#d6a66c]
+                            text-[#d6a66c]
+                            rounded-xl
+                            hover:bg-[#d6a66c]
+                            hover:text-black
+                            transition duration-300
+                            font-semibold
+                            shadow-[0_0_15px_rgba(214,166,108,0.2)]
+                            hover:shadow-[0_0_25px_rgba(214,166,108,0.5)]">
+
+                            Download My CV
+
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section id="about" class="relative max-w-8xl mx-auto mt-20 bg-black text-white px-5 md:px-10 lg:px-20 py-24 overflow-hidden">
+            <h1 class="h-10"></h1>
+            <!-- BACKGROUND GLOW -->
+            <div class="absolute inset-0 pointer-events-none opacity-20">
+                <div
+                    class="w-full h-full bg-[radial-gradient(circle_at_top,rgba(139,69,19,0.25),transparent_60%)] animate-pulse">
+                </div>
+            </div>
+
+            <!-- TITLE -->
+            <div class="text-center mb-14">
+
+                <h1 class="text-4xl md:text-5xl font-bold tracking-wide">
+                    About Me
+                </h1>
+
+                <div class="w-20 h-[2px] bg-amber-600 mx-auto mt-4"></div>
+
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto text-sm md:text-base">
+                    Learn more about my background, skills, and how I approach web development.
+                </p>
+
+            </div>
+
+            <!-- CARDS -->
+            <div class="relative z-10 flex flex-wrap justify-center gap-10">
+
+                <!-- DEGREE -->
+                <div class="group bg-gradient-to-b from-[#1a1a1a] via-[#2b2b2b] to-black
+            shadow-lg rounded-2xl p-8 w-full md:w-1/2 lg:w-1/5
+            text-center border border-[#3a2d1f]
+            hover:border-amber-700/80 transition-all duration-500
+            hover:shadow-amber-600/30 hover:scale-105">
+
+                    <i class="fa-solid fa-graduation-cap text-6xl text-amber-600"></i>
+
+                    <div class="my-6 border-t border-dashed border-gray-700 w-4/5 mx-auto"></div>
+
+                    <h2 class="font-semibold text-xl mb-2 text-gray-100">Background</h2>
+
+                    <p class="font-thin text-gray-300 leading-relaxed">
+                        Bachelor of Public Administration graduate, now shifting into modern web development and UI/UX
+                        design.
+                    </p>
+                </div>
+
+                <!-- LOCATION -->
+                <div class="group bg-gradient-to-b from-[#1a1a1a] via-[#2b2b2b] to-black
+            shadow-lg rounded-2xl p-8 w-full md:w-1/2 lg:w-1/5
+            text-center border border-[#3a2d1f]
+            hover:border-[#d6a66c]/80 transition-all duration-500
+            hover:shadow-[#d6a66c]/30 hover:scale-105">
+
+                    <i class="fa-solid fa-location-dot text-6xl text-[#d6a66c]"></i>
+
+                    <div class="my-6 border-t border-dashed border-gray-700 w-4/5 mx-auto"></div>
+
+                    <h2 class="font-semibold text-xl mb-2 text-gray-100">Focus</h2>
+
+                    <p class="font-thin text-gray-300 leading-relaxed">
+                        I focus on building clean, responsive, and user-friendly web interfaces using Vue, Tailwind CSS,
+                        and JavaScript.
+                    </p>
+                </div>
+
+                <!-- HOBBIES -->
+                <div class="group bg-gradient-to-b from-[#1a1a1a] via-[#2b2b2b] to-black
+            shadow-lg rounded-2xl p-8 w-full md:w-1/2 lg:w-1/5
+            text-center border border-[#3a2d1f]
+            hover:border-[#b8916e]/80 transition-all duration-500
+            hover:shadow-[#b8916e]/30 hover:scale-105">
+
+                    <i class="fa-solid fa-code text-6xl text-[#b8916e]"></i>
+
+                    <div class="my-6 border-t border-dashed border-gray-700 w-4/5 mx-auto"></div>
+
+                    <h2 class="font-semibold text-xl mb-2 text-gray-100">Work Style</h2>
+
+                    <p class="font-thin text-gray-300 leading-relaxed">
+                        I build projects by practicing daily, improving UI structure, and turning designs into real
+                        functional websites.
+                    </p>
+                </div>
+
+                <!-- WORK -->
+                <div class="group bg-gradient-to-b from-[#1a1a1a] via-[#2b2b2b] to-black
+            shadow-lg rounded-2xl p-8 w-full md:w-1/2 lg:w-1/5
+            text-center border border-[#3a2d1f]
+            hover:border-[#c5a572]/80 transition-all duration-500
+            hover:shadow-[#c5a572]/30 hover:scale-105">
+
+                    <i class="fa-solid fa-briefcase text-6xl text-[#c5a572]"></i>
+
+                    <div class="my-6 border-t border-dashed border-gray-700 w-4/5 mx-auto"></div>
+
+                    <h2 class="font-semibold text-xl mb-2 text-gray-100">Current Work</h2>
+
+                    <p class="font-thin text-gray-300 leading-relaxed">
+                        Freelance front-end developer creating portfolio sites, UI layouts, and small business web
+                        systems.
+                    </p>
+                </div>
+            </div>
+
+            <!-- DESCRIPTION -->
+            <div class="relative z-10 mt-20 max-w-4xl mx-auto text-center
+        bg-gradient-to-b from-[#111] to-black
+        border border-[#3a2d1f] rounded-2xl p-10
+        shadow-lg">
+
+                <h2 class="text-2xl font-semibold text-amber-500 mb-4 tracking-wide">
+                    How I Work
+                </h2>
+
+                <p class="text-gray-300 leading-relaxed text-lg">
+                    I start by understanding the layout and structure of a design, then translate it into clean,
+                    reusable code using Vue and Tailwind CSS.
+                    I focus on responsiveness, performance, and clean UI structure. Every project I build is part of my
+                    continuous learning process—improving
+                    both my design sense and coding efficiency.
+                </p>
+
+                <p class="mt-4 text-gray-400 text-sm italic">
+                    “I don’t just build websites—I build systems that are clean, scalable, and user-focused.”
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- SKILLS SECTION -->
+        <section id="skills" class="max-w-8xl mx-auto px-5 md:px-10 lg:px-20 py-20 bg-black text-white mt-20">
+            <h1 class="h-10"></h1>
+            <!-- TITLE -->
+            <div class="text-center mb-14">
+
+                <h1 class="text-4xl md:text-5xl font-bold tracking-wide">
+                    My Skills
+                </h1>
+
+                <div class="w-20 h-[2px] bg-amber-600 mx-auto mt-4"></div>
+
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto text-sm md:text-base">
+                    Technologies and tools I use to build modern and responsive web applications.
+                </p>
+
+            </div>
+
+            <!-- SKILLS WRAPPER -->
+            <div class="flex flex-wrap justify-center gap-10">
+
+                <!-- CARD -->
+                <div v-for="skill in skills" class="relative group
+            bg-gradient-to-b
+            from-[#1a1a1a] to-[#2e2e2e]
+            shadow-lg rounded-2xl
+            p-8
+            w-full md:w-1/2 lg:w-1/5
+            text-center
+            border border-[#3a2d1f]
+            transition-all duration-500
+            hover:scale-110
+            hover:shadow-[#d6a66c]/40">
+
+                    <!-- ICON -->
+                    <i :class="skill.icon" class="text-7xl drop-shadow-[0_0_10px]" :style="{ color: skill.color }">
+
+                    </i>
+
+                    <!-- TITLE -->
+                    <h1 class="font-semibold text-xl mt-4 text-white">
+
+                        {{ skill.name }}
+
+                    </h1>
+
+                    <!-- PROGRESS CIRCLE -->
+                    <div class="relative flex justify-center mt-10">
+
+                        <svg class="w-24 h-24">
+
+                            <!-- BACKGROUND -->
+                            <circle cx="48" cy="48" r="40" stroke-width="8" class="text-gray-700" fill="transparent" />
+
+                            <!-- PROGRESS -->
+                            <circle cx="48" cy="48" r="40" stroke-width="8" fill="transparent" stroke-linecap="round"
+                                :stroke="skill.color" stroke-dasharray="251.2"
+                                :stroke-dashoffset="251.2 - (251.2 * skill.percent / 100)"
+                                style="transform: rotate(-90deg); transform-origin: center;"
+                                class="transition-all duration-1000" />
+
+                        </svg>
+
+                        <!-- PERCENT -->
+                        <span class="absolute inset-0
+                    flex items-center justify-center
+                    text-xl font-bold" :style="{ color: skill.color }">
+
+                            {{ skill.percent }}%
+
+                        </span>
+
+                        <!-- TOOLTIP -->
+                        <span class="absolute -bottom-10
+                    opacity-0 group-hover:opacity-100
+                    transition
+                    text-xs
+                    border border-[#3a2d1f]
+                    bg-black px-3 py-1 rounded-lg" :style="{ color: skill.color }">
+
+                            {{ skill.description }}
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- WORK SECTION (GRID VERSION - PROFESSIONAL) -->
+        <section id="work" class="max-w-8xl mx-auto mt-20 px-5 md:px-10 lg:px-20 py-24 bg-black text-white">
+            <h1 class="h-10"></h1>
+            <!-- HEADER -->
+            <div class="text-center mb-14">
+
+                <h1 class="text-4xl md:text-5xl font-bold tracking-wide">
+                    My Work
+                </h1>
+
+                <div class="w-20 h-[2px] bg-amber-600 mx-auto mt-4"></div>
+
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto text-sm md:text-base">
+                    A collection of projects built with Vue, Tailwind CSS, and JavaScript focusing on clean UI,
+                    responsiveness, and real-world practice.
+                </p>
+
+            </div>
+
+            <!-- GRID -->
+            <div class="grid gap-8
+        sm:grid-cols-2
+        lg:grid-cols-3
+        xl:grid-cols-4">
+
+                <!-- CARD -->
+                <div v-for="project in projects" class="group bg-neutral-950
+            border border-white/10
+            rounded-xl overflow-hidden
+            hover:border-amber-600/50
+            transition-all duration-500
+            shadow-sm hover:shadow-xl">
+
+                    <!-- IMAGE -->
+                    <div class="overflow-hidden">
+
+                        <img :src="project.image" class="w-full h-56 object-cover
+                    group-hover:scale-105
+                    transition duration-500" />
+
+                    </div>
+
+                    <!-- CONTENT -->
+                    <div class="p-5">
+
+                        <h2 class="text-lg font-semibold group-hover:text-amber-500 transition">
+                            {{ project.title }}
+                        </h2>
+
+                        <p class="text-gray-400 text-sm mt-2">
+                            {{ project.description }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+        <!-- CONTACT SECTION -->
+    <section id="contact" class="max-w-8xl mx-auto mt-20 px-5 md:px-10 lg:px-20 py-20  bg-gradient-to-b from-black via-neutral-900 to-black text-white">
+        <h1 class="h-10"></h1>
+            <!-- TITLE -->
+            <div class="text-center mb-14">
+
+                <h1 class="text-4xl md:text-5xl font-bold tracking-wide">
+                    Contact Me
+                </h1>
+
+                <div class="w-20 h-[2px] bg-amber-600 mx-auto mt-4"></div>
+
+                <p class="text-gray-400 mt-4 max-w-2xl mx-auto text-sm md:text-base">
+                    Let’s work together. Send me a message and I’ll respond as soon as possible.
+                </p>
+
+            </div>
+
+            <!-- WRAPPER -->
+            <div class="flex flex-wrap justify-center gap-10">
+
+                <!-- FORM -->
+                <div class="w-full md:w-2/3 lg:w-1/2">
+
+                    <form @submit.prevent="submitForm" class="bg-neutral-900
+                p-10 rounded-xl
+                shadow-[0_0_20px_rgba(139,92,46,0.3)]
+                hover:shadow-[0_0_35px_rgba(139,92,46,0.5)]
+                border border-amber-800/40
+                transition-shadow duration-300">
+
+                        <!-- NAME -->
+                        <div class="mb-6">
+
+                            <label class="block text-lg font-medium
+                        mb-2 text-amber-600">
+
+                                Your Name
+
+                            </label>
+
+                            <input v-model="form.name" type="text" placeholder="Name" required class="w-full p-4 rounded-lg
+                        bg-black text-white
+                        placeholder-gray-400
+                        border border-transparent
+                        focus:outline-none
+                        focus:ring-2
+                        focus:ring-amber-600
+                        transition duration-200">
+
+                        </div>
+
+                        <!-- EMAIL -->
+                        <div class="mb-6">
+
+                            <label class="block text-lg font-medium
+                        mb-2 text-amber-600">
+
+                                Your Email
+
+                            </label>
+
+                            <input v-model="form.email" type="email" placeholder="Email" required class="w-full p-4 rounded-lg
+                        bg-black text-white
+                        placeholder-gray-400
+                        border border-transparent
+                        focus:outline-none
+                        focus:ring-2
+                        focus:ring-amber-600
+                        transition duration-200">
+
+                        </div>
+
+                        <!-- MESSAGE -->
+                        <div class="mb-8">
+
+                            <label class="block text-lg font-medium
+                        mb-2 text-amber-600">
+
+                                Your Message
+
+                            </label>
+
+                            <textarea v-model="form.message" rows="6" placeholder="Write your message here..." required
+                                class="w-full p-4 rounded-lg
+                        bg-black text-white
+                        placeholder-gray-400
+                        border border-transparent
+                        focus:outline-none
+                        focus:ring-2
+                        focus:ring-amber-600
+                        transition duration-200"></textarea>
+
+                        </div>
+
+                        <!-- BUTTON -->
+                        <button type="submit" class="w-full py-3
+                    bg-amber-700 text-white
+                    rounded-lg
+                    hover:bg-amber-600
+                    focus:outline-none
+                    focus:ring-2
+                    focus:ring-amber-500
+                    transition duration-300
+                    ease-in-out
+                    font-semibold tracking-wide
+                    shadow-[0_0_10px_rgba(139,92,46,0.5)]
+                    hover:shadow-[0_0_20px_rgba(139,92,46,0.7)]">
+
+                            Send Message
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <!-- CONTACT INFO -->
+                <div class="w-full md:w-1/3 lg:w-1/3
+            flex flex-col items-center
+            justify-center text-center">
+
+                    <p class="text-xl font-medium mb-6 text-gray-300">
+
+                        You can also reach out to me via:
+
+                    </p>
+
+                    <!-- ICONS -->
+                    <div class="flex justify-center space-x-8 text-gray-400">
+
+                        <a v-for="social in socials" :href="social.link" target="_blank" class="hover:text-amber-500
+                    transition duration-300
+                    ease-in-out
+                    transform hover:scale-110">
+
+                            <i :class="social.icon" class="text-3xl">
+
+                            </i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <!-- FOOTER -->
+        <footer class="bg-black text-white
+    py-10
+    border-t border-amber-800/40">
+
+            <div class="max-w-8xl mx-auto
+        px-5 md:px-10 lg:px-20">
+
+                <!-- TOP -->
+                <div class="flex flex-wrap
+            justify-between items-center">
+
+                    <!-- LOGO -->
+                    <div class="text-3xl font-mono font-bold">
+
+                        <span class="text-amber-600">
+
+                            {{ brand }}
+
+                        </span>
+
+                    </div>
+
+                    <!-- SOCIALS -->
+                    <div class="flex space-x-6
+                mt-4 md:mt-0">
+
+                        <a v-for="social in footerSocials" :href="social.link" target="_blank" class="text-gray-400
+                    hover:text-amber-500
+                    transition duration-300
+                    ease-in-out
+                    transform hover:scale-110">
+
+                            <i :class="social.icon" class="text-2xl">
+
+                            </i>
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <!-- BOTTOM -->
+                <div class="flex flex-col md:flex-row
+            justify-between items-center
+            mt-10
+            text-sm text-gray-400
+            border-t border-dashed
+            border-amber-700/40
+            pt-6">
+
+                    <!-- COPYRIGHT -->
+                    <div class="text-center md:text-left">
+
+                        <p>
+
+                            © {{ year }}
+
+                            <span class="text-amber-600 font-semibold">
+
+                                {{ brand }}
+
+                            </span>
+
+                            . All Rights Reserved.
+
+                        </p>
+
+                    </div>
+
+                    <!-- LINK -->
+                    <div class="text-center
+                mt-4 md:mt-0">
+
+                        <a href="#contact" class="hover:text-amber-500 transition duration-300">
+
+                            Contact
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </footer>
+
+    </div>
+
+    <!-- VUE -->
+    <script>
+
+        const { createApp } = Vue
+
+        createApp({
+
+            data() {
+
+                return {
+
+                    cvFile: "resume.pdf",
+                    menuOpen: false,
+
+                    // work section
+                    currentSlide: 0,
+                    cardWidth: 432,
+
+                    navLinks: [
+                        { name: 'Home', href: '#home' },
+                        { name: 'About', href: '#about' },
+                        { name: 'Skills', href: '#skills' },
+                        { name: 'Work', href: '#work' },
+                        { name: 'Contact', href: '#contact' }
+                    ],
+
+                    hero: {
+
+                        greeting: 'Hi! I am,',
+                        name: 'Bernabe Sesing',
+                        role: 'Front-end Web Developer / UI & UX Design',
+                        description: `
+                                I am an aspiring web developer with strong skills and a passion
+                                for building interactive, modern websites.
+                                Let’s bring your ideas to life.
+                                `,
+                        image: 'profile.png',
+                        cv: 'your-cv-link.pdf'
+
+                    },
+
+                    skills: [
+
+                        { name: 'HTML', percent: 95, icon: 'fa-brands fa-html5', color: '#d6a66c', description: 'Builds website structure' },
+                        { name: 'Tailwind', percent: 97, icon: 'fa-solid fa-wind', color: '#38bdf8', description: 'Utility-first styling' },
+                        { name: 'CSS', percent: 95, icon: 'fa-brands fa-css3-alt', color: '#c8b48c', description: 'Styles & animations' },
+                        { name: 'Bootstrap', percent: 92, icon: 'fa-brands fa-bootstrap', color: '#b8916e', description: 'Responsive layouts' },
+                        { name: 'JavaScript', percent: 78, icon: 'fa-brands fa-js', color: '#a9825a', description: 'Logic & interactivity' },
+                        { name: 'React', percent: 85, icon: 'fa-brands fa-react', color: '#61dafb', description: 'SPA & components' },
+                        { name: 'Vue', percent: 80, icon: 'fa-brands fa-vuejs', color: '#42b883', description: 'Reactive UI' },
+                        { name: 'Figma', percent: 88, icon: 'fa-brands fa-figma', color: '#f24e1e', description: 'UI/UX design' }
+                    ],
+
+                    projects: [
+
+                        {
+                            title: "Area Project",
+                            image: "Area.png",
+                            description: "Layout practice project focused on structure and spacing."
+                        },
+
+                        {
+                            title: "Bootstrap Website",
+                            image: "bootstrap.png",
+                            description: "Responsive design built using Bootstrap framework."
+                        },
+
+                        {
+                            title: "Coffee Landing Page",
+                            image: "coff.png",
+                            description: "Modern coffee shop landing page UI design."
+                        },
+
+                        {
+                            title: "Coffee UI Concept",
+                            image: "JustCOffee.png",
+                            description: "Alternative coffee branding website concept."
+                        },
+
+                        {
+                            title: "Coffee Blast UI",
+                            image: "coffee blast.png",
+                            description: "Product-focused coffee promotion landing page."
+                        },
+
+                        {
+                            title: "Shop UI Design",
+                            image: "JustShop.png",
+                            description: "E-commerce product layout and UI structure."
+                        },
+
+                        {
+                            title: "Hardware System UI",
+                            image: "L&L.png",
+                            description: "Inventory and supply system UI for hardware business."
+                        },
+
+                        {
+                            title: "Shoe Store UI",
+                            image: "Shoe.png",
+                            description: "Product showcase UI for shoe catalog."
+                        },
+
+                        {
+                            title: "Sample Product Layout",
+                            image: "sample.png",
+                            description: "UI practice for product grid and cards."
+                        },
+
+                        {
+                            title: "Figma Design",
+                            image: "Figma.png",
+                            description: "UI/UX design prototype created in Figma."
+                        },
+
+                        {
+                            title: "Portfolio Profile Design",
+                            image: "Profile.portfolio.png",
+                            description: "Personal portfolio layout and design concept."
+                        }
+
+                    ],
+
+                    form: {
+
+                        name: '',
+                        email: '',
+                        message: ''
+
+                    },
+
+                    socials: [
+
+                        { icon: 'fab fa-instagram', link: 'https://instagram.com' },
+                        { icon: 'fa-brands fa-linkedin', link: 'https://www.linkedin.com' },
+                        { icon: 'fa-brands fa-github', link: 'https://github.com' }
+                    ],
+
+                    brand: 'JustBern',
+                    year: 2026,
+
+                    footerSocials: [
+
+                        { icon: 'fab fa-instagram', link: 'https://instagram.com' },
+                        { icon: 'fab fa-linkedin', link: 'https://linkedin.com' },
+                        { icon: 'fab fa-github', link: 'https://github.com' },
+
+                    ],
+
+                }
+
+            },
+
+            methods: {
+
+                startSlide() {
+                    this.autoSlide = setInterval(() => {
+                        this.currentSlide++
+                        if (this.currentSlide >= this.projects.length) {
+                            this.currentSlide = 0
+                        }
+                    }, 3500)
+                },
+
+                stopSlide() {
+                    clearInterval(this.autoSlide)
+                },
+
+                submitForm() {
+                    emailjs.send(
+                        "service_eba7hnr",
+                        "template_kxa4f1h",
+                        {
+                            from_name: this.form.name,
+                            from_email: this.form.email,
+                            message: this.form.message,
+                        },
+                        "gcVCymAioXae88kzS"
+                    )
+                        .then(() => {
+                            alert("Message sent successfully!");
+
+                            this.form.name = "";
+                            this.form.email = "";
+                            this.form.message = "";
+                        })
+                        .catch((error) => {
+                            console.error("EmailJS Error:", error);
+                            alert("Failed to send message. Please try again.");
+                        });
+                }
+
+            },
+
+            mounted() {
+
+                emailjs.init("gcVCymAioXae88kzS"); // REQUIRED
+
+                this.startSlide();
+
+                window.addEventListener('resize', () => {
+                    if (window.innerWidth >= 1024) {
+                        this.cardWidth = 432
+                    } else if (window.innerWidth >= 768) {
+                        this.cardWidth = 382
+                    } else {
+                        this.cardWidth = 332
+                    }
+                })
+
+            }
+
+        }).mount('#app')
+
+    </script>
+
+</body>
+
+</html>
